@@ -1,1 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Local HTML in Same Tab</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input[type="file"] {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
 
+    <div class="container">
+        <h2>Select a Local HTML File</h2>
+        <p>The chosen file will immediately replace this page.</p>
+        <input type="file" id="fileInput" accept=".html,.htm">
+    </div>
+
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            
+            if (file) {
+                // Create a temporary local URL pointing to the selected file
+                const fileURL = URL.createObjectURL(file);
+                
+                // Replace the current tab's page with the new file (no new tabs, overwrites history)
+                window.location.replace(fileURL);
+            }
+        });
+    </script>
+
+</body>
+</html>
